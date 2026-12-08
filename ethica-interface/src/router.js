@@ -1,9 +1,12 @@
 import { createRouter, createWebHistory } from "vue-router";
-import OpusText from "@/components/OpusText.vue";
+import TextView from "@/views/TextView.vue";
 
 const routes = [
-  { path: "/", redirect: "/text" },
-  { name: "text", path: "/text", component: OpusText },
+  { path: "/", redirect: "/textus" },
+  { name: "textus", path: "/textus", component: TextView },
+  // Former addresses.
+  { path: "/text", redirect: "/textus" },
+  { path: "/:pathMatch(.*)*", redirect: "/textus" },
 ];
 
 export const router = createRouter({

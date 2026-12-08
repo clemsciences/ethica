@@ -4,7 +4,8 @@
       <h1>Textus</h1>
       <p class="lede">
         The Ethica as Spinoza built it: each part opens with definitions, axioms and postulates,
-        from which every proposition is demonstrated. Click a heading to unfold it.
+        from which every proposition is demonstrated. Click a heading to unfold it, a
+        <span class="term demo">dotted word</span> for its translation.
       </p>
     </div>
 
@@ -12,6 +13,16 @@
       <input v-model="query" type="search" class="search" placeholder="Quaere… (e.g. conatus, Propositio VII)" />
       <button type="button" class="btn" @click="expandAll">Expand all</button>
       <button type="button" class="btn" @click="collapseAll">Collapse all</button>
+      <label class="check"><input v-model="prefs.highlight" type="checkbox" /> Glossary words</label>
+      <label class="check" :class="{ disabled: !prefs.highlight }">
+        <input v-model="prefs.grammatica" type="checkbox" :disabled="!prefs.highlight" /> Function words
+      </label>
+      <label class="check">
+        Language
+        <select v-model="prefs.language">
+          <option v-for="l in LANGUAGES" :key="l.code" :value="l.code">{{ l.name }}</option>
+        </select>
+      </label>
     </div>
 
     <div class="legend" role="group" aria-label="Show or hide node types">
@@ -50,10 +61,11 @@
 <script setup>
 import { computed, onMounted, provide, reactive, ref, watch } from "vue";
 import TreeNode from "@/components/TreeNode.vue";
-import { text, loadText } from "@/state.js";
+import { text, loadText, prefs } from "@/state.js";
 import { walk } from "@/logic/buildTree.js";
 import { normalize } from "@/logic/text.js";
 import { TYPES } from "@/logic/types.js";
+import { LANGUAGES } from "@/data/glossary.js";
 
 const LEGEND = ["Definitio", "Explicatio", "Axioma", "Postulatum", "Propositio", "Demonstratio",
   "Aliter", "Corollarium", "Scholium", "Lemma", "Caput"];

@@ -18,13 +18,13 @@
         <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 L7 5 L3 8.5" /></svg>
       </button>
       <span v-else class="caret-spacer" />
-      <span class="badge">{{ node.label }}</span>
+      <span class="badge" :title="badgeTitle">{{ node.label }}</span>
       <span v-if="node.subtitle" class="subtitle">{{ titleCase(node.subtitle) }}</span>
       <span v-if="!expanded && visibleChildren.length" class="count">{{ childSummary }}</span>
     </div>
 
     <div v-if="node.paragraphs.length" class="body" :class="{ folded }" @click="folded && ctx.toggle(node)">
-      <p v-for="(p, i) in shownParagraphs" :key="i" class="latin">{{ p }}</p>
+      <latin-text v-for="(p, i) in shownParagraphs" :key="i" :text="p" />
     </div>
 
     <ul v-if="expanded && visibleChildren.length" class="children">
@@ -35,7 +35,10 @@
 
 <script setup>
 import { computed, inject } from "vue";
+import LatinText from "@/components/LatinText.vue";
 import { TYPES, ENUNCIATIONS } from "@/logic/types.js";
+import { GLOSSARY } from "@/data/glossary.js";
+import { prefs } from "@/state.js";
 
 defineOptions({ name: "TreeNode" });
 const props = defineProps({ node: { type: Object, required: true } });
@@ -54,6 +57,16 @@ const shownParagraphs = computed(() => (folded.value ? props.node.paragraphs.sli
 const childSummary = computed(() => {
   const n = visibleChildren.value.length;
   return String(n);
+});
+
+const SECTION_LEMMA = {
+  Praefatio: "præfatio", Definitiones: "definitio", Axiomata: "axioma", Postulata: "postulatum",
+  Propositiones: "propositio", Lemmata: "lemma", Appendix: "appendix",
+};
+const badgeTitle = computed(() => {
+  const lemma = TYPES[props.node.type]?.lemma || SECTION_LEMMA[props.node.kind];
+  const entry = lemma && GLOSSARY.find((e) => e.lemma === lemma);
+  return entry ? `${entry.lemma} — ${entry.t[prefs.language]}` : props.node.label;
 });
 
 const titleCase = (s) => s.charAt(0) + s.slice(1).toLowerCase();

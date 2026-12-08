@@ -1,6 +1,23 @@
-import { reactive } from "vue";
+import { reactive, watch } from "vue";
 import axios from "axios";
 import { buildTree } from "@/logic/buildTree.js";
+import { GLOSSARY } from "@/data/glossary.js";
+import { createMatcher } from "@/logic/glossaryMatcher.js";
+
+const saved = JSON.parse(localStorage.getItem("ethica-prefs") || "{}");
+
+/** Reader preferences, kept between visits. */
+export const prefs = reactive({
+  language: saved.language || "en",
+  grammatica: saved.grammatica ?? false,
+  highlight: saved.highlight ?? true,
+});
+watch(prefs, () => localStorage.setItem("ethica-prefs", JSON.stringify(prefs)), { deep: true });
+
+/** The open glossary card: { entry, x, y } or null. */
+export const gloss = reactive({ open: null });
+
+export const matcher = createMatcher(GLOSSARY);
 
 /** The text, loaded once. */
 export const text = reactive({ tree: [], loading: false, error: null });

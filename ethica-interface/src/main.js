@@ -1,15 +1,9 @@
-import Vue from 'vue'
-import App from './App.vue'
+import { createApp } from "vue";
 import axios from "axios";
-import "./services/bootstrap"
-import {router} from "@/services/router";
+import App from "./App.vue";
+import { router } from "./router.js";
+import "./styles.css";
 
-Vue.config.productionTip = false
+axios.defaults.baseURL = import.meta.env.VITE_SITE_API_URL;
 
-axios.defaults.baseURL = process.env.VUE_APP_SITE_API_URL;
-
-new Vue({
-  render: h => h(App),
-  router,
-
-}).$mount('#app')
+createApp(App).use(router).mount("#app");

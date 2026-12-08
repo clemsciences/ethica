@@ -1,0 +1,23 @@
+#app-root {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  max-width: 1140px;
+  margin: 20px auto 0;
+  padding: 0 15px;
+}
+.btn {
+  display: inline-block; padding: 0.375rem 0.75rem; border-radius: 0.25rem; border: 1px solid #6c757d;
+  background: #6c757d; color: #fff; text-decoration: none; font: inherit; cursor: pointer;
+}
+.toggle-button { margin: 1em; color: black; background-color: #c0e3f5; border-color: #c0e3f5; }
+.text-element { text-align: justify; margin-left: 2%; margin-right: 2%; }
+.footer { text-align: left; margin: 1rem; }
+.error { color: #b00020; }
+.spinner {
+  width: 2rem; height: 2rem; margin: 3rem auto; border: 0.25em solid #ccc; border-right-color: transparent;
+  border-radius: 50%; animation: spin 0.75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

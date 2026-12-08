@@ -17,7 +17,7 @@
   </main>
 
   <footer class="wrap site-footer">
-    Clément Besnier — 2021 · <a href="https://www.clementbesnier.eu">clementbesnier.eu</a>
+    Clément Besnier — 2021-2027 · <a href="https://www.clementbesnier.eu">clementbesnier.eu</a>
   </footer>
 
   <gloss-card />

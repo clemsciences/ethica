@@ -2,10 +2,8 @@
   <section>
     <div class="page-head">
       <h1>Textus</h1>
-      <p class="lede">
-        The Ethica as Spinoza built it: each part opens with definitions, axioms and postulates,
-        from which every proposition is demonstrated. Click a heading to unfold it, a
-        <span class="term demo">dotted word</span> for its translation.
+      <p class="lede" :lang="prefs.language">
+        {{ intro.before }}<span class="term demo">{{ intro.term }}</span>{{ intro.after }}
       </p>
     </div>
 
@@ -66,9 +64,12 @@ import { walk } from "@/logic/buildTree.js";
 import { normalize } from "@/logic/text.js";
 import { TYPES } from "@/logic/types.js";
 import { LANGUAGES } from "@/data/glossary.js";
+import { TEXTUS_INTRO } from "@/data/pageTexts.js";
 
 const LEGEND = ["Definitio", "Explicatio", "Axioma", "Postulatum", "Propositio", "Demonstratio",
   "Aliter", "Corollarium", "Scholium", "Lemma", "Caput"];
+
+const intro = computed(() => TEXTUS_INTRO[prefs.language] || TEXTUS_INTRO.en);
 
 const expanded = reactive(new Set());
 const hidden = reactive(new Set());

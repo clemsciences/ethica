@@ -45,3 +45,16 @@ test("every highlightable entry occurs in the Ethica", () => {
   const missing = GLOSSARY.filter((e) => e.match.length && !counts.get(e.lemma)).map((e) => e.lemma);
   assert.deepEqual(missing, []);
 });
+
+test("the page texts exist in every language of the selector", async () => {
+  const { TEXTUS_INTRO, GLOSSARIUM_INTRO, GLOSSARIUM_SEARCH } = await import("../src/data/pageTexts.js");
+  for (const { code } of LANGUAGES) {
+    const t = TEXTUS_INTRO[code];
+    assert.ok(t?.before && t.term && t.after, `Textus intro: missing ${code}`);
+    assert.match(GLOSSARIUM_INTRO[code]?.(GLOSSARY.length) ?? "", new RegExp(`^${GLOSSARY.length} `), `Glossarium intro: ${code}`);
+    assert.ok(GLOSSARIUM_SEARCH[code], `Glossarium search: missing ${code}`);
+  }
+  assert.match(GLOSSARIUM_INTRO.pl(94), /^94 trudne słowa/);
+  assert.match(GLOSSARIUM_INTRO.pl(95), /^95 trudnych słów/);
+  assert.match(GLOSSARIUM_INTRO.pl(112), /^112 trudnych słów/);
+});

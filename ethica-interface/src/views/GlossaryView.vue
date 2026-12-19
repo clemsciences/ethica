@@ -2,20 +2,20 @@
   <section>
     <div class="page-head">
       <h1>Glossarium</h1>
-      <p class="lede" :lang="prefs.language">{{ intro }}</p>
+      <p class="lede" :lang="prefs.language">{{ ui.glossariumIntro(GLOSSARY.length) }}</p>
     </div>
 
-    <div class="toolbar">
-      <input v-model="query" type="search" class="search" :placeholder="searchPlaceholder" :lang="prefs.language" />
+    <div class="toolbar" :lang="prefs.language">
+      <input v-model="query" type="search" class="search" :placeholder="ui.glossariumSearch" />
       <label class="check">
-        Highlight
+        {{ ui.highlight }}
         <select v-model="prefs.language">
           <option v-for="l in LANGUAGES" :key="l.code" :value="l.code">{{ l.name }}</option>
         </select>
       </label>
     </div>
 
-    <div class="legend" role="group" aria-label="Categories">
+    <div class="legend" role="group" :aria-label="ui.categories">
       <button
         v-for="(name, key) in CATEGORIES"
         :key="key"
@@ -26,7 +26,7 @@
         @click="toggle(categories, key)"
       >{{ name }}</button>
     </div>
-    <div class="legend" role="group" aria-label="Languages">
+    <div class="legend" role="group" :aria-label="ui.languages">
       <button
         v-for="l in LANGUAGES"
         :key="l.code"
@@ -65,7 +65,7 @@
           </template>
         </tbody>
       </table>
-      <p v-if="!groups.length" class="status">Nothing matches “{{ query }}”.</p>
+      <p v-if="!groups.length" class="status" :lang="prefs.language">{{ ui.noMatch(query) }}</p>
     </div>
   </section>
 </template>
@@ -75,11 +75,7 @@ import { computed, reactive, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { GLOSSARY, LANGUAGES, CATEGORIES } from "@/data/glossary.js";
 import { normalize } from "@/logic/text.js";
-import { prefs } from "@/state.js";
-import { GLOSSARIUM_INTRO, GLOSSARIUM_SEARCH } from "@/data/pageTexts.js";
-
-const searchPlaceholder = computed(() => GLOSSARIUM_SEARCH[prefs.language] || GLOSSARIUM_SEARCH.en);
-const intro = computed(() => (GLOSSARIUM_INTRO[prefs.language] || GLOSSARIUM_INTRO.en)(GLOSSARY.length));
+import { prefs, ui } from "@/state.js";
 
 const route = useRoute();
 const query = ref(route.query.q || "");

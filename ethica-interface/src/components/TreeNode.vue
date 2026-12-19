@@ -12,7 +12,7 @@
         type="button"
         class="caret"
         :aria-expanded="expanded"
-        :aria-label="(expanded ? 'Collapse ' : 'Expand ') + node.label"
+        :aria-label="expanded ? ui.collapse(node.label) : ui.expand(node.label)"
         @click.stop="ctx.toggle(node)"
       >
         <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 L7 5 L3 8.5" /></svg>
@@ -38,7 +38,7 @@ import { computed, inject } from "vue";
 import LatinText from "@/components/LatinText.vue";
 import { TYPES, ENUNCIATIONS } from "@/logic/types.js";
 import { GLOSSARY } from "@/data/glossary.js";
-import { prefs } from "@/state.js";
+import { prefs, ui } from "@/state.js";
 
 defineOptions({ name: "TreeNode" });
 const props = defineProps({ node: { type: Object, required: true } });

@@ -3,27 +3,27 @@
     <div class="page-head">
       <h1>Textus</h1>
       <p class="lede" :lang="prefs.language">
-        {{ intro.before }}<span class="term demo">{{ intro.term }}</span>{{ intro.after }}
+        {{ ui.textusIntro.before }}<span class="term demo">{{ ui.textusIntro.term }}</span>{{ ui.textusIntro.after }}
       </p>
     </div>
 
-    <div class="toolbar">
-      <input v-model="query" type="search" class="search" placeholder="Quaere… (e.g. conatus, Propositio VII)" />
-      <button type="button" class="btn" @click="expandAll">Expand all</button>
-      <button type="button" class="btn" @click="collapseAll">Collapse all</button>
-      <label class="check"><input v-model="prefs.highlight" type="checkbox" /> Glossary words</label>
+    <div class="toolbar" :lang="prefs.language">
+      <input v-model="query" type="search" class="search" :placeholder="ui.textusSearch" />
+      <button type="button" class="btn" @click="expandAll">{{ ui.expandAll }}</button>
+      <button type="button" class="btn" @click="collapseAll">{{ ui.collapseAll }}</button>
+      <label class="check"><input v-model="prefs.highlight" type="checkbox" /> {{ ui.glossaryWords }}</label>
       <label class="check" :class="{ disabled: !prefs.highlight }">
-        <input v-model="prefs.grammatica" type="checkbox" :disabled="!prefs.highlight" /> Function words
+        <input v-model="prefs.grammatica" type="checkbox" :disabled="!prefs.highlight" /> {{ ui.functionWords }}
       </label>
       <label class="check">
-        Language
+        {{ ui.language }}
         <select v-model="prefs.language">
           <option v-for="l in LANGUAGES" :key="l.code" :value="l.code">{{ l.name }}</option>
         </select>
       </label>
     </div>
 
-    <div class="legend" role="group" aria-label="Show or hide node types">
+    <div class="legend" role="group" :aria-label="ui.typesLabel">
       <button
         v-for="type in LEGEND"
         :key="type"
@@ -42,13 +42,13 @@
       </a>
     </nav>
 
-    <div v-if="text.loading" class="status"><span class="spinner" /> Loading the text…</div>
-    <div v-else-if="text.error" class="status error">
-      The text could not be loaded ({{ text.error }}).
-      <button type="button" class="btn" @click="loadText">Retry</button>
+    <div v-if="text.loading" class="status" :lang="prefs.language"><span class="spinner" /> {{ ui.loading }}</div>
+    <div v-else-if="text.error" class="status error" :lang="prefs.language">
+      {{ ui.loadError(text.error) }}
+      <button type="button" class="btn" @click="loadText">{{ ui.retry }}</button>
     </div>
-    <p v-else-if="searching && !matched.size" class="status">Nothing matches “{{ query }}”.</p>
-    <p v-else-if="searching" class="status">{{ matched.size }} passages match.</p>
+    <p v-else-if="searching && !matched.size" class="status" :lang="prefs.language">{{ ui.noMatch(query) }}</p>
+    <p v-else-if="searching" class="status" :lang="prefs.language">{{ ui.matches(matched.size) }}</p>
 
     <ul class="tree">
       <tree-node v-for="pars in text.tree" :key="pars.key" :node="pars" />
@@ -59,17 +59,14 @@
 <script setup>
 import { computed, onMounted, provide, reactive, ref, watch } from "vue";
 import TreeNode from "@/components/TreeNode.vue";
-import { text, loadText, prefs } from "@/state.js";
+import { text, loadText, prefs, ui } from "@/state.js";
 import { walk } from "@/logic/buildTree.js";
 import { normalize } from "@/logic/text.js";
 import { TYPES } from "@/logic/types.js";
 import { LANGUAGES } from "@/data/glossary.js";
-import { TEXTUS_INTRO } from "@/data/pageTexts.js";
 
 const LEGEND = ["Definitio", "Explicatio", "Axioma", "Postulatum", "Propositio", "Demonstratio",
   "Aliter", "Corollarium", "Scholium", "Lemma", "Caput"];
-
-const intro = computed(() => TEXTUS_INTRO[prefs.language] || TEXTUS_INTRO.en);
 
 const expanded = reactive(new Set());
 const hidden = reactive(new Set());

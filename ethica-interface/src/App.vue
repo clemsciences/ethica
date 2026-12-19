@@ -7,6 +7,7 @@
       </router-link>
       <nav class="nav">
         <router-link to="/textus">Textus</router-link>
+        <router-link to="/glossarium">Glossarium</router-link>
       </nav>
     </div>
   </header>
@@ -18,4 +19,10 @@
   <footer class="wrap site-footer">
     Clément Besnier — 2021 · <a href="https://www.clementbesnier.eu">clementbesnier.eu</a>
   </footer>
+
+  <gloss-card />
 </template>
+
+<script setup>
+import GlossCard from "@/components/GlossCard.vue";
+</script>

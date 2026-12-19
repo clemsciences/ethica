@@ -28,7 +28,7 @@ def retrieve_texts():
 
 def load_text():
     chapters = []
-    for filename in os.listdir(os.path.join(MODEL_DIR, "text")):
+    for filename in sorted(os.listdir(os.path.join(MODEL_DIR, "text"))):
         with codecs.open(os.path.join(MODEL_DIR, "text", filename), "r", encoding="utf-8") as f:
             chapter = f.read()
             chapters.append(chapter)

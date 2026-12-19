@@ -179,3 +179,4 @@ table.glossary { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 /* Short statements read better unjustified. */
 .t-Propositio > .body .latin, .t-Lemma > .body .latin, .t-Axioma > .body .latin,
 .t-Postulatum > .body .latin, .t-Definitio > .body .latin, .t-Corollarium > .body .latin { text-align: left; }
+.table-wrap > .status { padding: 0 0.7rem; }

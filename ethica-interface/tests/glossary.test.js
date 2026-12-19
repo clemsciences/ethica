@@ -46,15 +46,31 @@ test("every highlightable entry occurs in the Ethica", () => {
   assert.deepEqual(missing, []);
 });
 
-test("the page texts exist in every language of the selector", async () => {
-  const { TEXTUS_INTRO, GLOSSARIUM_INTRO, GLOSSARIUM_SEARCH } = await import("../src/data/pageTexts.js");
+test("every interface text exists in every language of the selector", async () => {
+  const { PAGE_TEXTS } = await import("../src/data/pageTexts.js");
+  const keys = Object.keys(PAGE_TEXTS.en).sort();
   for (const { code } of LANGUAGES) {
-    const t = TEXTUS_INTRO[code];
-    assert.ok(t?.before && t.term && t.after, `Textus intro: missing ${code}`);
-    assert.match(GLOSSARIUM_INTRO[code]?.(GLOSSARY.length) ?? "", new RegExp(`^${GLOSSARY.length} `), `Glossarium intro: ${code}`);
-    assert.ok(GLOSSARIUM_SEARCH[code], `Glossarium search: missing ${code}`);
+    const texts = PAGE_TEXTS[code];
+    assert.ok(texts, `missing language ${code}`);
+    assert.deepEqual(Object.keys(texts).sort(), keys, `${code}: not the same texts as English`);
+    for (const key of keys) {
+      const value = texts[key];
+      if (typeof value === "function") assert.ok(value(3).length > 0, `${code}.${key}`);
+      else if (typeof value === "object") assert.ok(value.before && value.term && value.after, `${code}.${key}`);
+      else assert.ok(value.length > 0, `${code}.${key}`);
+    }
+    assert.match(texts.glossariumIntro(GLOSSARY.length), new RegExp(`^${GLOSSARY.length} `), `${code}: count first`);
   }
-  assert.match(GLOSSARIUM_INTRO.pl(94), /^94 trudne słowa/);
-  assert.match(GLOSSARIUM_INTRO.pl(95), /^95 trudnych słów/);
-  assert.match(GLOSSARIUM_INTRO.pl(112), /^112 trudnych słów/);
+});
+
+test("Polish nouns agree with the number", async () => {
+  const { PAGE_TEXTS } = await import("../src/data/pageTexts.js");
+  const pl = PAGE_TEXTS.pl;
+  assert.match(pl.glossariumIntro(94), /^94 trudne słowa/);
+  assert.match(pl.glossariumIntro(95), /^95 trudnych słów/);
+  assert.match(pl.glossariumIntro(112), /^112 trudnych słów/);
+  assert.equal(pl.matches(1), "Znaleziono 1 fragment.");
+  assert.equal(pl.matches(3), "Znaleziono 3 fragmenty.");
+  assert.equal(pl.matches(13), "Znaleziono 13 fragmentów.");
+  assert.equal(pl.matches(22), "Znaleziono 22 fragmenty.");
 });

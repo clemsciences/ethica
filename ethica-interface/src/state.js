@@ -1,8 +1,9 @@
-import { reactive, watch } from "vue";
+import { computed, reactive, watch } from "vue";
 import axios from "axios";
 import { buildTree } from "@/logic/buildTree.js";
 import { GLOSSARY } from "@/data/glossary.js";
 import { createMatcher } from "@/logic/glossaryMatcher.js";
+import { PAGE_TEXTS } from "@/data/pageTexts.js";
 
 const saved = JSON.parse(localStorage.getItem("ethica-prefs") || "{}");
 
@@ -13,6 +14,9 @@ export const prefs = reactive({
   highlight: saved.highlight ?? true,
 });
 watch(prefs, () => localStorage.setItem("ethica-prefs", JSON.stringify(prefs)), { deep: true });
+
+/** Interface texts in the selected language. */
+export const ui = computed(() => PAGE_TEXTS[prefs.language] || PAGE_TEXTS.en);
 
 /** The open glossary card: { entry, x, y } or null. */
 export const gloss = reactive({ open: null });

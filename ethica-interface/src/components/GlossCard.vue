@@ -1,6 +1,6 @@
 <template>
   <div v-if="gloss.open" ref="card" class="gloss-card" :style="position" role="dialog" :aria-label="entry.lemma">
-    <button type="button" class="gloss-close" aria-label="Close" @click="close">×</button>
+    <button type="button" class="gloss-close" :aria-label="ui.close" @click="close">×</button>
     <div class="gloss-head">
       <span class="gloss-lemma">{{ entry.lemma }}</span>
       <span v-if="entry.grammar" class="gloss-grammar">{{ entry.grammar }}</span>
@@ -19,7 +19,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { gloss, prefs } from "@/state.js";
+import { gloss, prefs, ui } from "@/state.js";
 import { LANGUAGES } from "@/data/glossary.js";
 
 const card = ref(null);

@@ -2,14 +2,11 @@
   <section>
     <div class="page-head">
       <h1>Glossarium</h1>
-      <p class="lede">
-        {{ GLOSSARY.length }} difficult words and expressions of the Ethica, with their usual renderings in
-        eight languages. Words in brackets give a second rendering found in translations.
-      </p>
+      <p class="lede" :lang="prefs.language">{{ intro }}</p>
     </div>
 
     <div class="toolbar">
-      <input v-model="query" type="search" class="search" placeholder="Search in Latin or any language…" />
+      <input v-model="query" type="search" class="search" :placeholder="searchPlaceholder" :lang="prefs.language" />
       <label class="check">
         Highlight
         <select v-model="prefs.language">
@@ -79,6 +76,10 @@ import { useRoute } from "vue-router";
 import { GLOSSARY, LANGUAGES, CATEGORIES } from "@/data/glossary.js";
 import { normalize } from "@/logic/text.js";
 import { prefs } from "@/state.js";
+import { GLOSSARIUM_INTRO, GLOSSARIUM_SEARCH } from "@/data/pageTexts.js";
+
+const searchPlaceholder = computed(() => GLOSSARIUM_SEARCH[prefs.language] || GLOSSARIUM_SEARCH.en);
+const intro = computed(() => (GLOSSARIUM_INTRO[prefs.language] || GLOSSARIUM_INTRO.en)(GLOSSARY.length));
 
 const route = useRoute();
 const query = ref(route.query.q || "");

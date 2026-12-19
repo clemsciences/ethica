@@ -1,46 +1,18 @@
 <template>
-  <b-container>
-    <b-row align-h="center">
-      <div class="accordion" role="tablist">
-        <b-button class="toggle-button outline-primary" v-b-toggle="chapter.id" role="tab" @click="visible = !visible">Pars {{ chapter.id + 1 }}</b-button>
-        <b-collapse accordion="my-accordion" role="tabpanel" v-model="visible">
-          <text-entity :id="chapter.id" :entity="entity" v-for="entity in chapter.content" :key="entity.id" />
-        </b-collapse>
-      </div>
-    </b-row>
-  </b-container>
+  <div class="chapter">
+    <button type="button" class="btn toggle-button" :aria-expanded="visible" @click="visible = !visible">
+      Pars {{ chapter.id + 1 }}
+    </button>
+    <div v-if="visible">
+      <text-entity v-for="entity in chapter.content" :key="entity.id" :entity="entity" />
+    </div>
+  </div>
 </template>
 
-<script>
-import TextEntity from "@/components/TextEntity";
+<script setup>
+import { ref } from "vue";
+import TextEntity from "@/components/TextEntity.vue";
 
-export default {
-  name: "Chapter",
-  components: {TextEntity},
-  props: {
-    chapter: Object
-  },
-  data: function() {
-    return {
-      visible: false
-    }
-  }
-}
+defineProps({ chapter: { type: Object, required: true } });
+const visible = ref(false);
 </script>
-
-<style scoped>
-.toggle-button {
-  margin: 1em;
-}
-
-/*.btn-primary {*/
-/*  color: black;*/
-/*  background-color: #c0e3f5;*/
-/*}*/
-
-.btn-outline-primary {
-    color: black;
-  background-color: #c0e3f5;
-}
-
-</style>
